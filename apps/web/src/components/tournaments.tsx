@@ -62,6 +62,57 @@ const tournaments: Tournament[] = [
 			},
 		],
 	},
+	{
+		id: "winter-blitz",
+		title: "2. Plochinger Winter Blitz (SVA Masters)",
+		subtitle: "",
+		details: [
+			{ label: "Wann?", value: "Samstag, 19. Dezember 2026" },
+			{
+				label: "Wo?",
+				value: (
+					<address className="not-italic">
+						Vereinszimmer der Sporthalle
+						<br />
+						Esslinger Straße 90
+						<br />
+						73776 Altbach
+					</address>
+				),
+			},
+			{
+				label: "Preise",
+				value: "Siehe Ausschreibung",
+			},
+			{
+				label: "Startgeld",
+				value: (
+					<span>
+						Erwachsene: 25 € <br />
+						Jugendliche: 20 € <br />
+						GM / IM: startgeldfrei
+					</span>
+				),
+			},
+			{
+				label: "Weitere Infos",
+				value: (
+					<Button
+						render={
+							<a
+								href="/root/docs/Ausschreibung_Plochinger_Winter_Blitz.pdf"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Ausschreibung
+							</a>
+						}
+						nativeButton={false}
+					/>
+				),
+			},
+		],
+	},
 ];
 
 export function TournamentsSection() {
