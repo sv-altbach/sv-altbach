@@ -4,7 +4,7 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@sv-altbach/ui/components/accordion";
-// import { Button } from "@sv-altbach/ui/components/button";
+import { Button } from "@sv-altbach/ui/components/button";
 import {
 	Table,
 	TableBody,
@@ -17,52 +17,51 @@ import {
 // const mastersUrl = import.meta.env.VITE_MASTERS_URL ?? "http://localhost:3001";
 
 const tournaments: Tournament[] = [
-	// {
-	// 	id: "wam",
-	// 	title: "WAM / WJPT / SSGT",
-	// 	subtitle:
-	// 		"Württembergische Amateur-Meisterschaft + Jugend-Pokal-Turnier + Schulschach-Grand-Prix-Turnier",
-	// 	details: [
-	// 		{ label: "Wann?", value: "14.06.2026" },
-	// 		{
-	// 			label: "Wo?",
-	// 			value: (
-	// 				<address className="not-italic">
-	// 					Sporthalle
-	// 					<br />
-	// 					Esslinger Straße 90
-	// 					<br />
-	// 					73776 Altbach
-	// 				</address>
-	// 			),
-	// 		},
-	// 		{
-	// 			label: "Wie?",
-	// 			value: "mit Pokalen, teilweise mit DWZ-Auswertung und Sachpreisen",
-	// 		},
-	// 		{
-	// 			label: "Startgebühr",
-	// 			value: "15 € bei Voranmeldung bis 12.06. / danach 20 €",
-	// 		},
-	// 		{
-	// 			label: "Weitere Infos",
-	// 			value: (
-	// 				<Button
-	// 					render={
-	// 						<a
-	// 							href="/root/docs/AUS-Altbacher Turniere_Schachzeitung_2026.pdf"
-	// 							target="_blank"
-	// 							rel="noopener noreferrer"
-	// 						>
-	// 							Ausschreibung
-	// 						</a>
-	// 					}
-	// 					nativeButton={false}
-	// 				/>
-	// 			),
-	// 		},
-	// 	],
-	// },
+	{
+		id: "kjem-2026",
+		title: "Kreis-Jugend-Einzel-Meisterschaften EG 2026/27",
+		subtitle: "",
+		details: [
+			{ label: "Wann?", value: "Samstag, 28. November 2026" },
+			{
+				label: "Wo?",
+				value: (
+					<address className="not-italic">
+						Vereinszimmer der Sporthalle
+						<br />
+						Esslinger Straße 90
+						<br />
+						73776 Altbach
+					</address>
+				),
+			},
+			{
+				label: "Preise",
+				value: "Siehe Ausschreibung",
+			},
+			{
+				label: "Startgeld",
+				value: "Entfällt aufgrund der Jugendförderung des Kreises!",
+			},
+			{
+				label: "Weitere Infos",
+				value: (
+					<Button
+						render={
+							<a
+								href="/root/docs/Ausschreibung_NF_EG_Jugend_KJEM.pdf"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Ausschreibung
+							</a>
+						}
+						nativeButton={false}
+					/>
+				),
+			},
+		],
+	},
 ];
 
 export function TournamentsSection() {
