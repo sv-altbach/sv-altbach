@@ -118,7 +118,7 @@ const tournaments: Tournament[] = [
 export function TournamentsSection() {
 	if (tournaments.length === 0) {
 		return (
-			<p className="text-md text-center leading-relaxed text-balance text-muted-foreground">
+			<p className="text-center leading-relaxed text-balance text-muted-foreground">
 				Es gibt aktuell keine anstehenden Turniere.
 			</p>
 		);

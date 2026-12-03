@@ -17,25 +17,25 @@
 		"test": "vitest run"
 	},
 	"dependencies": {
-		"@payloadcms/db-vercel-postgres": "3.92.0",
-		"@payloadcms/next": "3.92.0",
-		"@payloadcms/richtext-lexical": "3.92.0",
-		"@payloadcms/storage-vercel-blob": "3.92.0",
-		"@payloadcms/ui": "3.92.0",
-		"graphql": "^16.14.2",
+		"@payloadcms/db-vercel-postgres": "3.94.2",
+		"@payloadcms/next": "3.94.2",
+		"@payloadcms/richtext-lexical": "3.94.2",
+		"@payloadcms/storage-vercel-blob": "3.94.2",
+		"@payloadcms/ui": "3.94.2",
+		"graphql": "^16.15.0",
 		"next": "catalog:",
-		"payload": "3.92.0",
+		"payload": "3.94.2",
 		"react": "catalog:",
 		"react-dom": "catalog:",
-		"sharp": "0.35.5"
+		"sharp": "0.35.6"
 	},
 	"devDependencies": {
 		"@sv-altbach/typescript-config": "workspace:*",
 		"@types/node": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
-		"sass": "^1.106.1",
+		"sass": "^1.108.2",
 		"typescript": "7.0.2",
-		"vitest": "^5.0.5"
+		"vitest": "^5.1.2"
 	}
 }
