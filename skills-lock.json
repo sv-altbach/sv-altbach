@@ -7,14 +7,6 @@
       "source": "resend/resend-skills",
       "sourceType": "github"
     },
-    "payload": {
-      "commit": "d6297974e6a86dcfcd9ca11ff625d363b3ae11e9",
-      "computedHash": "ad4a9f4018be64babe81d8495f92c84ede0a7b4652ed96152cb1f1915f6c2f4f",
-      "ref": "v3.94.2",
-      "skillPath": "tools/claude-plugin/skills/payload/SKILL.md",
-      "source": "payloadcms/payload",
-      "sourceType": "github"
-    },
     "react-email": {
       "commit": "7135798c12daeed1ac05b0f3be6377188b2f24bd",
       "computedHash": "51cb2479b8c98641bfd1e69e2260f53f5fad251ed2d8e7a0c3138e8899b3d4b3",

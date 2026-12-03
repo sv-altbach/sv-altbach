@@ -34,10 +34,5 @@
 		"turbo": "^2.11.13",
 		"typescript": "7.0.2"
 	},
-	"overrides": {
-		"@payloadcms/ui": "3.94.2",
-		"payload": "3.94.2",
-		"sass": "1.108.2"
-	},
 	"packageManager": "bun@1.4.5"
 }
