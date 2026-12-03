@@ -1,4 +1,4 @@
-# Payload Querying Reference
+# Payload CMS Querying Reference
 
 Complete reference for querying data across Local API, REST, and GraphQL.
 
@@ -65,7 +65,6 @@ const nestedQuery: Where = {
 // Find documents
 const posts = await payload.find({
   collection: 'posts',
-  overrideAccess: true,
   where: {
     status: { equals: 'published' },
     'author.name': { contains: 'john' },
@@ -84,7 +83,6 @@ const posts = await payload.find({
 // Find by ID
 const post = await payload.findByID({
   collection: 'posts',
-  overrideAccess: true,
   id: '123',
   depth: 2,
 })
@@ -92,7 +90,6 @@ const post = await payload.findByID({
 // Create
 const post = await payload.create({
   collection: 'posts',
-  overrideAccess: true,
   data: {
     title: 'New Post',
     status: 'draft',
@@ -102,7 +99,6 @@ const post = await payload.create({
 // Update
 await payload.update({
   collection: 'posts',
-  overrideAccess: true,
   id: '123',
   data: {
     status: 'published',
@@ -112,14 +108,12 @@ await payload.update({
 // Delete
 await payload.delete({
   collection: 'posts',
-  overrideAccess: true,
   id: '123',
 })
 
 // Count
 const count = await payload.count({
   collection: 'posts',
-  overrideAccess: true,
   where: {
     status: { equals: 'published' },
   },
@@ -135,7 +129,6 @@ When performing nested operations in hooks, pass `req` to preserve request conte
 const afterChange: CollectionAfterChangeHook = async ({ doc, req }) => {
   await req.payload.create({
     collection: 'audit-log',
-    overrideAccess: true,
     data: { action: 'created', docId: doc.id },
     req, // Shares the active transaction, if any
   })
@@ -145,7 +138,6 @@ const afterChange: CollectionAfterChangeHook = async ({ doc, req }) => {
 const afterChange: CollectionAfterChangeHook = async ({ doc, req }) => {
   await req.payload.create({
     collection: 'audit-log',
-    overrideAccess: true,
     data: { action: 'created', docId: doc.id },
     // Missing req - does not share the parent transaction
   })
@@ -156,14 +148,14 @@ Keep SQLite transactions disabled because enabling them can cause locking issues
 
 ### Access Control in Local API
 
-**Important**: Where `overrideAccess` is optional, it defaults to `false` — Local API respects access control unless told otherwise. Set it to `true` to bypass access control.
+**Important**: Local API bypasses access control by default (`overrideAccess: true`). When passing a `user` parameter, you must explicitly set `overrideAccess: false` to respect that user's permissions.
 
 ```ts
-// ❌ WRONG: User is passed but access control is bypassed anyway
+// ❌ WRONG: User is passed but access control is bypassed
 const posts = await payload.find({
   collection: 'posts',
   user: currentUser,
-  overrideAccess: true,
+  // Missing: overrideAccess: false
   // Result: Operation runs with ADMIN privileges, ignoring user's permissions
 })
 
@@ -171,7 +163,7 @@ const posts = await payload.find({
 const posts = await payload.find({
   collection: 'posts',
   user: currentUser,
-  overrideAccess: false, // enforce access control
+  overrideAccess: false, // Required to enforce access control
   // Result: User only sees posts they have permission to read
 })
 
@@ -179,7 +171,7 @@ const posts = await payload.find({
 const allPosts = await payload.find({
   collection: 'posts',
   // No user parameter
-  overrideAccess: true,
+  // overrideAccess defaults to true
   // Result: Returns all posts regardless of access control
 })
 ```

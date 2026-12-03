@@ -1,4 +1,4 @@
-# Payload Advanced Features
+# Payload CMS Advanced Features
 
 Complete reference for authentication, jobs, custom endpoints, components, plugins, and localization.
 
@@ -20,7 +20,6 @@ const response = await fetch('/api/users/login', {
 // Local API
 const result = await payload.login({
   collection: 'users',
-  overrideAccess: false, // intentionally run the collection's login access control
   data: {
     email: 'user@example.com',
     password: 'password',
@@ -33,7 +32,6 @@ const result = await payload.login({
 ```ts
 await payload.forgotPassword({
   collection: 'users',
-  overrideAccess: true,
   data: {
     email: 'user@example.com',
   },
@@ -117,14 +115,13 @@ export default buildConfig({
 ### Queueing Jobs
 
 ```ts
-// In a trusted hook or other system operation
+// In a hook or endpoint
 await req.payload.jobs.queue({
   task: 'sendWelcomeEmail',
   input: {
     userEmail: 'user@example.com',
     userName: 'John',
   },
-  overrideAccess: true,
   waitUntil: new Date('2024-12-31'), // Optional: schedule for future
 })
 ```
@@ -203,8 +200,6 @@ const featuredEndpoint: Endpoint = {
   handler: async (req) => {
     const posts = await req.payload.find({
       collection: 'posts',
-      overrideAccess: false,
-      req,
       where: { featured: { equals: true } },
     })
     return Response.json(posts)
@@ -227,11 +222,10 @@ export const Posts: CollectionConfig = {
 
 ```tsx
 'use client'
-import type React from 'react'
 import { useField } from '@payloadcms/ui'
-import type { TextFieldClientProps } from 'payload'
+import type { TextFieldClientComponent } from 'payload'
 
-export const CustomField: React.FC<TextFieldClientProps> = () => {
+export const CustomField: TextFieldClientComponent = () => {
   const { value, setValue } = useField()
 
   return <input value={value || ''} onChange={(e) => setValue(e.target.value)} />
@@ -242,7 +236,7 @@ export const CustomField: React.FC<TextFieldClientProps> = () => {
 
 ```tsx
 'use client'
-import { DefaultTemplate } from '@payloadcms/ui/rsc'
+import { DefaultTemplate } from '@payloadcms/next/templates'
 
 export const CustomView = () => {
   return (
@@ -367,7 +361,6 @@ const localizedField: TextField = {
 // Query with locale
 const posts = await payload.find({
   collection: 'posts',
-  overrideAccess: true,
   locale: 'es',
 })
 ```
@@ -378,16 +371,16 @@ For complete TypeScript type definitions and signatures, reference these files f
 
 ### Core Configuration Types
 
-- **[All Commonly-Used Types](https://github.com/payloadcms/payload/blob/main/packages/payload/src/index.ts)** - Check here first for commonly used types and interfaces. All core types are exported from this file.
+- **[All Commonly-Used Types](https://github.com/payloadcms/payload/blob/3.x/packages/payload/src/index.ts)** - Check here first for commonly used types and interfaces. All core types are exported from this file.
 
 ### Database & Adapters
 
-- **[Database Adapter Types](https://github.com/payloadcms/payload/blob/main/packages/payload/src/database/types.ts)** - Base adapter interface
-- **[MongoDB Adapter](https://github.com/payloadcms/payload/blob/main/packages/db-mongodb/src/index.ts)** - MongoDB-specific options
-- **[Postgres Adapter](https://github.com/payloadcms/payload/blob/main/packages/db-postgres/src/index.ts)** - Postgres-specific options
+- **[Database Adapter Types](https://github.com/payloadcms/payload/blob/3.x/packages/payload/src/database/types.ts)** - Base adapter interface
+- **[MongoDB Adapter](https://github.com/payloadcms/payload/blob/3.x/packages/db-mongodb/src/index.ts)** - MongoDB-specific options
+- **[Postgres Adapter](https://github.com/payloadcms/payload/blob/3.x/packages/db-postgres/src/index.ts)** - Postgres-specific options
 
 ### Rich Text & Plugins
 
-- **[Lexical Types](https://github.com/payloadcms/payload/blob/main/packages/richtext-lexical/src/exports/server/index.ts)** - Lexical editor configuration
+- **[Lexical Types](https://github.com/payloadcms/payload/blob/3.x/packages/richtext-lexical/src/exports/server/index.ts)** - Lexical editor configuration
 
 When users need detailed type information, fetch these URLs to provide complete signatures and optional parameters.

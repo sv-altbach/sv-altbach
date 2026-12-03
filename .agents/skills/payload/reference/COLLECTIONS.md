@@ -1,4 +1,4 @@
-# Payload Collections Reference
+# Payload CMS Collections Reference
 
 Complete reference for collection configurations and patterns.
 
@@ -15,15 +15,10 @@ export const Posts: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'title',
-    // _status comes from versions.drafts below — no custom status field needed
-    defaultColumns: ['title', 'author', '_status', 'createdAt'],
+    defaultColumns: ['title', 'author', 'status', 'createdAt'],
     group: 'Content', // Organize in admin sidebar
     description: 'Blog posts and articles',
     listSearchableFields: ['title', 'slug'],
-  },
-  // Enable drafts by default — auto-injects the _status field (draft/published/changed)
-  versions: {
-    drafts: true,
   },
   fields: [
     {
@@ -32,49 +27,24 @@ export const Posts: CollectionConfig = {
       required: true,
       index: true,
     },
-    { name: 'slug', type: 'slug', useAsSlug: 'title' }, // unique + indexed, sidebar position — don't hand-roll a slug text field
+    {
+      name: 'slug',
+      type: 'text',
+      unique: true,
+      index: true,
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'status',
+      type: 'select',
+      options: ['draft', 'published'],
+      defaultValue: 'draft',
+    },
   ],
   defaultSort: '-createdAt',
   timestamps: true,
 }
 ```
-
-> Don't add a custom `status` select for publish state — enabling
-> `versions: { drafts: true }` injects a managed `_status` field
-> (`draft` / `published` / `changed`) that the admin UI and Draft Preview already
-> understand. Use it in `defaultColumns` and access control directly.
-
-## `useAsTitle`
-
-Set `admin.useAsTitle` to a stored top-level field. Do not use a computed field configured with `virtual: true`: it is not queryable, and
-Payload rejects it as `useAsTitle`.
-
-A relationship-path virtual field is supported when the title must come from a
-related document:
-
-```ts
-export const Articles: CollectionConfig = {
-  slug: 'articles',
-  admin: {
-    useAsTitle: 'authorName',
-  },
-  fields: [
-    {
-      name: 'author',
-      type: 'relationship',
-      relationTo: 'authors',
-    },
-    {
-      name: 'authorName',
-      type: 'text',
-      virtual: 'author.name',
-    },
-  ],
-}
-```
-
-This string-path form is queryable. It is different from a computed
-`virtual: true` field populated by an `afterRead` hook.
 
 ## Auth Collection
 
@@ -196,7 +166,7 @@ export const Pages: CollectionConfig = {
   },
   fields: [
     { name: 'title', type: 'text' },
-    { name: 'slug', type: 'slug', useAsSlug: 'title' },
+    { name: 'slug', type: 'text' },
   ],
 }
 ```
@@ -246,7 +216,6 @@ export const Pages: CollectionConfig = {
 // Create draft
 await payload.create({
   collection: 'posts',
-  overrideAccess: true,
   data: { title: 'Draft Post' },
   draft: true, // Saves as draft, skips required field validation
 })
@@ -254,7 +223,6 @@ await payload.create({
 // Update as draft
 await payload.update({
   collection: 'posts',
-  overrideAccess: true,
   id: '123',
   data: { title: 'Updated Draft' },
   draft: true,
@@ -263,7 +231,6 @@ await payload.update({
 // Read with drafts (returns newest draft if available)
 const post = await payload.findByID({
   collection: 'posts',
-  overrideAccess: true,
   id: '123',
   draft: true, // Returns draft version if exists
 })

@@ -8,9 +8,10 @@
       "sourceType": "github"
     },
     "payload": {
-      "commit": "cd358e50ce4e84e5d67f685e22eeb66fec85d34f",
-      "computedHash": "bc7b1d7e39f310198fda0bec9d127e9cffb96fd144212f85fc52c523fec81a7b",
-      "skillPath": "packages/payload/skills/payload/SKILL.md",
+      "commit": "d6297974e6a86dcfcd9ca11ff625d363b3ae11e9",
+      "computedHash": "ad4a9f4018be64babe81d8495f92c84ede0a7b4652ed96152cb1f1915f6c2f4f",
+      "ref": "v3.94.2",
+      "skillPath": "tools/claude-plugin/skills/payload/SKILL.md",
       "source": "payloadcms/payload",
       "sourceType": "github"
     },
