@@ -11,7 +11,12 @@ const BASE_PLUGINS = [
 ] as const;
 
 export default defineConfig({
-	ignorePatterns: [".agents/**", "**/routeTree.gen.ts", "apps/cms/src/payload-types.ts"],
+	ignorePatterns: [
+		".agents/**",
+		".claude/skills/**",
+		"**/routeTree.gen.ts",
+		"apps/cms/src/payload-types.ts",
+	],
 	plugins: [...BASE_PLUGINS],
 	jsPlugins: ["oxlint-tailwindcss", "@shadcn/lint"],
 	settings: {

@@ -7,6 +7,7 @@ export default defineConfig({
 	tabWidth: 4,
 	ignorePatterns: [
 		".agents/**",
+		".claude/skills/**",
 		"skills-lock.json",
 		"**/routeTree.gen.ts",
 		"apps/cms/src/payload-types.ts",
