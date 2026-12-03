@@ -1,4 +1,4 @@
-# Payload Field Types Reference
+# Payload CMS Field Types Reference
 
 Complete reference for all Payload field types with examples.
 
@@ -26,24 +26,32 @@ const textField: TextField = {
 }
 ```
 
-> **When to use `position: 'sidebar'`:** Reserve the sidebar for short fields that
-> give quick insight into the content — status, category, author, publish date,
-> slug. Avoid it for fields that need horizontal space to be useful, like a
-> description, rich text content, or long text — those belong in the main document
-> area. (`title` above is shown in the sidebar only to demonstrate the option.)
+### Slug Field Helper
 
-### Slug Field
-
-Use the native `slug` field type for slugs — never hand-roll a
-`{ type: 'text', unique: true }` field. `useAsSlug` is **required** (names the
-source field; there is no `'title'` default). Defaults to `required`, `unique`,
-`index`, `position: 'sidebar'`. Optional server-side `slugify` fn.
+Built-in helper for auto-generating slugs:
 
 ```ts
-{ name: 'slug', type: 'slug', useAsSlug: 'title' }
-```
+import { slugField } from 'payload'
+import type { CollectionConfig } from 'payload'
 
-Full prop reference: <https://payloadcms.com/docs/fields/slug>
+export const Pages: CollectionConfig = {
+  slug: 'pages',
+  fields: [
+    { name: 'title', type: 'text', required: true },
+    slugField({
+      name: 'slug', // defaults to 'slug'
+      useAsSlug: 'title', // defaults to 'title'
+      checkboxName: 'generateSlug', // defaults to 'generateSlug'
+      localized: true,
+      required: true,
+      overrides: (defaultField) => {
+        // Customize the generated fields if needed
+        return defaultField
+      },
+    }),
+  ],
+}
+```
 
 ## Rich Text (Lexical)
 
@@ -76,6 +84,7 @@ const richTextField: RichTextField = {
 ```ts
 import {
   BoldFeature,
+  EXPERIMENTAL_TableFeature,
   FixedToolbarFeature,
   HeadingFeature,
   IndentFeature,
@@ -83,7 +92,6 @@ import {
   ItalicFeature,
   LinkFeature,
   OrderedListFeature,
-  TableFeature,
   UnderlineFeature,
   UnorderedListFeature,
   lexicalEditor,
@@ -122,7 +130,7 @@ export default buildConfig({
           },
         }),
         IndentFeature(),
-        TableFeature(),
+        EXPERIMENTAL_TableFeature(),
       ]
     },
   }),
@@ -256,17 +264,14 @@ const blocksField: BlocksField = {
 ```ts
 import type { SelectField } from 'payload'
 
-// Use select for genuine taxonomy. For publish state, enable versions.drafts
-// and rely on the auto-injected _status field instead of a custom select.
 const selectField: SelectField = {
-  name: 'priority',
+  name: 'status',
   type: 'select',
   options: [
-    { label: 'Low', value: 'low' },
-    { label: 'Medium', value: 'medium' },
-    { label: 'High', value: 'high' },
+    { label: 'Draft', value: 'draft' },
+    { label: 'Published', value: 'published' },
   ],
-  defaultValue: 'medium',
+  defaultValue: 'draft',
   required: true,
 }
 
@@ -363,7 +368,7 @@ const intersecting = await payload.find({
 })
 ```
 
-**Note**: Point fields are not supported in SQLite.
+**Note**: Point fields are not fully supported in SQLite. Geospatial indexes are not created and the query operators `near`, `within`, and `intersects` will not work.
 
 ## Join Fields
 
@@ -419,12 +424,6 @@ const pathVirtualField: TextField = {
   virtual: 'author.name',
 }
 ```
-
-Do not set `admin.useAsTitle` to a computed field configured with
-`virtual: true`. Computed virtual fields are not queryable, and Payload rejects
-them as collection titles. Use a stored top-level field instead. The string-path
-form, such as `virtual: 'author.name'`, is queryable and can be used as
-`admin.useAsTitle` when the title must come from a related document.
 
 ## Conditional Fields
 
