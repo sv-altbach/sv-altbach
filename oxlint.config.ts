@@ -11,12 +11,12 @@ const BASE_PLUGINS = [
 ] as const;
 
 export default defineConfig({
-	ignorePatterns: [".agents/**", "**/routeTree.gen.ts", "apps/cms/src/payload-types.ts"],
+	ignorePatterns: [".agents/**", ".claude/skills/**", "**/routeTree.gen.ts"],
 	plugins: [...BASE_PLUGINS],
 	jsPlugins: ["oxlint-tailwindcss", "@shadcn/lint"],
 	settings: {
 		next: {
-			rootDir: ["apps/masters/", "apps/cms/"],
+			rootDir: ["apps/masters/"],
 		},
 		react: {
 			version: "19.2.8",
@@ -53,7 +53,7 @@ export default defineConfig({
 	},
 	overrides: [
 		{
-			files: ["apps/masters/**/*.{js,jsx,ts,tsx}", "apps/cms/**/*.{js,jsx,ts,tsx}"],
+			files: ["apps/masters/**/*.{js,jsx,ts,tsx}"],
 			plugins: [...BASE_PLUGINS, "nextjs"],
 		},
 		{

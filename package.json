@@ -7,12 +7,12 @@
 			"packages/*"
 		],
 		"catalog": {
-			"@types/node": "^24.19.2",
-			"@types/react": "^19.3.0",
+			"@types/node": "^24.19.4",
+			"@types/react": "^19.3.3",
 			"@types/react-dom": "^19.3.0",
 			"react": "^19.3.1",
 			"react-dom": "^19.3.1",
-			"next": "^16.4.3"
+			"next": "^16.5.0"
 		}
 	},
 	"type": "module",
@@ -26,18 +26,13 @@
 		"check": "turbo check:lint check:format check:types"
 	},
 	"devDependencies": {
-		"@shadcn/lint": "^0.2.3",
-		"@types/bun": "1.4.0",
-		"oxfmt": "^0.74.0",
-		"oxlint": "^1.89.0",
-		"oxlint-tailwindcss": "^1.16.0",
-		"turbo": "^2.11.10",
+		"@shadcn/lint": "^0.2.5",
+		"@types/bun": "1.4.5",
+		"oxfmt": "^0.81.0",
+		"oxlint": "^1.96.0",
+		"oxlint-tailwindcss": "^1.17.2",
+		"turbo": "^2.11.13",
 		"typescript": "7.0.2"
 	},
-	"overrides": {
-		"@payloadcms/ui": "3.92.0",
-		"payload": "3.92.0",
-		"sass": "1.106.1"
-	},
-	"packageManager": "bun@1.4.0"
+	"packageManager": "bun@1.4.5"
 }

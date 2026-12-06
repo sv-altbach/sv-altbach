@@ -13,19 +13,19 @@
 	"dependencies": {
 		"@radix-ui/themes": "^3.3.0",
 		"@sv-altbach/ui": "workspace:*",
-		"@tabler/icons-react": "^3.49.0",
+		"@tabler/icons-react": "^3.55.0",
 		"next": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:"
 	},
 	"devDependencies": {
 		"@sv-altbach/typescript-config": "workspace:*",
-		"@tailwindcss/postcss": "^4.3.3",
+		"@tailwindcss/postcss": "^4.3.5",
 		"@types/node": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
 		"babel-plugin-react-compiler": "^1.0.0",
-		"postcss": "^8.5.31",
-		"tailwindcss": "^4.3.3"
+		"postcss": "^8.5.34",
+		"tailwindcss": "^4.3.5"
 	}
 }

@@ -5,13 +5,7 @@ const tailwindFunctions = ["cn", "cva"];
 export default defineConfig({
 	useTabs: true,
 	tabWidth: 4,
-	ignorePatterns: [
-		".agents/**",
-		"skills-lock.json",
-		"**/routeTree.gen.ts",
-		"apps/cms/src/payload-types.ts",
-		"apps/cms/src/app/importMap.js",
-	],
+	ignorePatterns: [".agents/**", ".claude/skills/**", "skills-lock.json", "**/routeTree.gen.ts"],
 	sortImports: true,
 	sortTailwindcss: {
 		stylesheet: "./packages/ui/src/styles/globals.css",

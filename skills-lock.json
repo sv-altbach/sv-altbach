@@ -1,47 +1,40 @@
 {
-  "version": 1,
   "skills": {
-    "agent-email-inbox": {
-      "source": "resend/resend-skills",
-      "sourceType": "github",
-      "skillPath": "skills/agent-email-inbox/SKILL.md",
-      "computedHash": "65ed829de5d962d032c4d0aa96c8557bc48b79e5ba00ee13eb29b3bc881623d2"
-    },
     "email-best-practices": {
-      "source": "resend/resend-skills",
-      "sourceType": "github",
+      "commit": "7135798c12daeed1ac05b0f3be6377188b2f24bd",
+      "computedHash": "9618340453f52b03987949227de251a953af1d47bf505975fce1f55032fb3451",
       "skillPath": "skills/email-best-practices/SKILL.md",
-      "computedHash": "c7218333381fa335b8a912bd55b3bb58b5b567a174f9e1d8b41940ff82f1a6b6"
-    },
-    "payload": {
-      "source": "payloadcms/payload",
-      "sourceType": "github",
-      "skillPath": "packages/payload/skills/payload/SKILL.md",
-      "computedHash": "8e3a80961bf7b611f29b4588b1f88d6973fa961295deedac93350797a5490dfa"
+      "source": "resend/resend-skills",
+      "sourceType": "github"
     },
     "react-email": {
-      "source": "resend/resend-skills",
-      "sourceType": "github",
+      "commit": "7135798c12daeed1ac05b0f3be6377188b2f24bd",
+      "computedHash": "51cb2479b8c98641bfd1e69e2260f53f5fad251ed2d8e7a0c3138e8899b3d4b3",
       "skillPath": "skills/react-email/SKILL.md",
-      "computedHash": "ff40e3355c318e5ef203eb1118cab574454ce65dae01bb268b05a2e244b8041b"
+      "source": "resend/resend-skills",
+      "sourceType": "github"
     },
     "resend": {
-      "source": "resend/resend-skills",
-      "sourceType": "github",
+      "commit": "7135798c12daeed1ac05b0f3be6377188b2f24bd",
+      "computedHash": "5cba4361d5b03b5c41e265d046eb6f2985fc5fa233280edb5ddefdc24ce500e6",
       "skillPath": "skills/resend/SKILL.md",
-      "computedHash": "49e48cc8d42af643ffcab6596085a70d0085117dfb1c09891188ddb02d8688a7"
+      "source": "resend/resend-skills",
+      "sourceType": "github"
     },
     "resend-cli": {
-      "source": "resend/resend-skills",
-      "sourceType": "github",
+      "commit": "7135798c12daeed1ac05b0f3be6377188b2f24bd",
+      "computedHash": "7bb3b05bb2144a4e73819ec96b7176a8917e2fcbda79cd3abbb11f41b4afaf51",
       "skillPath": "skills/resend-cli/SKILL.md",
-      "computedHash": "5117b68f494652f61f2ad40a429a6f26ba6808c327854d48477a6d4847247028"
+      "source": "resend/resend-skills",
+      "sourceType": "github"
     },
     "shadcn": {
-      "source": "shadcn/ui",
-      "sourceType": "github",
+      "commit": "4057453399be6b9737a1645da46a78acc415c93a",
+      "computedHash": "4dee4ec2edcaf15a52f1a9288e35695376dfebc601a942277a96fa4eb40f1ef9",
       "skillPath": "skills/shadcn/SKILL.md",
-      "computedHash": "f615de216e085a84e31593ad0fa9062232adc40cd87b7c7ab2b8e49abf6500be"
+      "source": "shadcn/ui",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
