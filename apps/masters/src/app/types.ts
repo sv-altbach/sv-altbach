@@ -60,10 +60,13 @@ export interface TournamentDataTypes {
 	mode: string | null;
 	pointRule: "1-point" | "3-point" | null;
 	evaluation: string | null;
-	entryFee: {
-		preRegistration: string;
-		normalRegistration: string;
-	} | null;
+	entryFee:
+		| {
+				preRegistration: string;
+				normalRegistration: string;
+		  }
+		| "final"
+		| null;
 	venue: string | null;
 	announcementPath: string | null;
 	listOfAttendeesUrl: string | null;
