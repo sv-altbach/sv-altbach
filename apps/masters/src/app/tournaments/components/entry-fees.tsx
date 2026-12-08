@@ -18,18 +18,18 @@ function EntryFeeMarkup({ tournament }: Props) {
 		return "Siehe Ausschreibung";
 	}
 
-	if (tournament.type === "final") {
+	if (tournament.entryFee === "final") {
 		return "Einladungsturnier. Startgeld entfällt.";
 	}
 
 	return (
 		<>
 			<Text as="p">
-				Voranmeldung: <strong>{tournament.entryFee?.preRegistration} &euro;</strong>
+				Voranmeldung: <strong>{tournament.entryFee.preRegistration} &euro;</strong>
 			</Text>
 			<Text as="p">
 				Anmeldungen am Turniertag vor Ort:{" "}
-				<strong>{tournament.entryFee?.normalRegistration} &euro;</strong>
+				<strong>{tournament.entryFee.normalRegistration} &euro;</strong>
 			</Text>
 		</>
 	);
